@@ -1,0 +1,10 @@
+[project]
+name = "jobklick-agent"
+version = "0.1.0"
+description = "agent.jobklick.it: saved data.jobklick.it searches on a schedule, judged by a small AI model"
+requires-python = ">=3.12"
+# Same AI library and version as the app (jobtracker/), so the same providers work.
+dependencies = ["any-llm-sdk[anthropic,mistral,ollama,openai]==1.27.0", "pydantic>=2"]
+
+[tool.uv]
+package = false

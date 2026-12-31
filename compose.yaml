@@ -1,0 +1,10 @@
+# agent.jobklick.it: Caddy (jobtracker's stack) proxies to 127.0.0.1:8002. Settings in .env (see .env.example).
+services:
+  agent:
+    image: jobklick-agent
+    build: .
+    env_file: .env
+    ports: ["127.0.0.1:8002:8002"]
+    volumes: ["agent-data:/data"]
+volumes:
+  agent-data:

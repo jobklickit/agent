@@ -1,0 +1,6 @@
+.venv/
+.claude/
+.env*
+*.sqlite3
+__pycache__/
+.git/

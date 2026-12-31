@@ -1,0 +1,7 @@
+# Production additions (deploy/site.yml in the workspace root): restart after reboots, logs to the host's journal.
+# Not in compose.yaml because Docker Desktop has no journald.
+services:
+  agent:
+    restart: unless-stopped
+    logging:
+      driver: journald
