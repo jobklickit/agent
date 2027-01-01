@@ -58,14 +58,11 @@ LLM_ON = bool(LLM_MODEL) and (bool(LLM_API_KEY) or LLM_PROVIDER == "ollama")
 # Cloudflare in front of data.jobklick.it blocks urllib's default User-Agent (error 1010, a 403).
 USER_AGENT = "jobklick.it agent"
 HITS_PER_RUN = 25  # like the app's own search: jobdata's top hits only, and one model call judges them all
-# ponytail: caps instead of metering: the model runs on the operator's key, not the user's AI allowance. Charge runs
-# to the app's allowance (send usage with the hits) if the bill grows.
 WATCHES_PER_OWNER = 5
 WORKERS = max(1, int(os.environ.get("AGENT_WORKERS", "2")))
 MANUAL_WAIT = 80  # the app waits 90 s for a manual run
 MANUAL_QUEUE = 20  # searches waiting beyond which a manual run is refused right away
-# jobdata refuses more excluded_text words (422). ponytail: saved words first, then the profile's, then the model's,
-# so a saved search already at 10 drops the model's learned words; give them priority if users notice repeats.
+# jobdata refuses more excluded_text words (422).
 MAX_EXCLUDED = 10
 # Params that page or point at a selected job on jobdata's website, not part of the search itself.
 NOT_FILTERS = {"page", "job", "jobklick", "per_page"}
@@ -345,8 +342,7 @@ def identity(watch):
 
 
 def dispatch(watch, callback=True):
-    """Hands a search to the fixed workers; one already queued or running is joined, not queued again. ponytail: FIFO,
-    so a manual run waits behind the scheduled ones; give manual runs their own lane if that wait shows up as 503s."""
+    """Hands a search to the fixed workers; one already queued or running is joined, not queued again."""
     with queued_lock:
         key = identity(watch)
         future = queued.get(key)
